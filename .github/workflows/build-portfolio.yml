@@ -46,6 +46,7 @@ jobs:
           cd ../navy
           npm pkg delete scripts.prepare
           npm install --legacy-peer-deps --no-audit --no-fund
+          npm install --no-save --legacy-peer-deps webpack@5.36.2
           NODE_OPTIONS=--openssl-legacy-provider npx gatsby build --prefix-paths
           cd ../..
           mkdir -p docs/navy
