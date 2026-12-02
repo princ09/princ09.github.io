@@ -44,6 +44,7 @@ jobs:
           npm install --no-audit --no-fund
           npx vite build
           cd ../navy
+          npm pkg delete scripts.prepare
           npm install --legacy-peer-deps --no-audit --no-fund
           NODE_OPTIONS=--openssl-legacy-provider npx gatsby build --prefix-paths
           cd ../..
@@ -51,6 +52,7 @@ jobs:
           cp -a frontend/terminal/dist/. docs/
           cp -a frontend/navy/public/. docs/navy/
           cp contact.html docs/contact.html
+          rm -rf .github/workflows/.github
           cp resume.pdf docs/resume.pdf
           touch docs/.nojekyll
           rm -rf docs/navy/slides docs/navy/pensieve
