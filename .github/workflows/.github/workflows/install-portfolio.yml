@@ -1,0 +1,27 @@
+name: Install portfolio bundle
+on:
+  push:
+    paths:
+      - bundle.zip
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve old project before adding portfolio
+        run: |
+          if ! git ls-remote --exit-code --heads origin archive-before-portfolio; then
+            git branch archive-before-portfolio
+            git push origin archive-before-portfolio
+          fi
+      - name: Install portfolio
+        run: |
+          unzip -o bundle.zip
+          rm bundle.zip
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add both portfolio designs and Express backend"
+          git push
