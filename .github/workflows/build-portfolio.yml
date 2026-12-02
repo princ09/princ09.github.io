@@ -1,0 +1,74 @@
+name: Build portfolio
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/build-portfolio.yml
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve existing project
+        run: |
+          if ! git ls-remote --exit-code --heads origin archive-before-portfolio; then
+            git branch archive-before-portfolio
+            git push origin archive-before-portfolio
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Restore customized sources
+        run: |
+          cat source-part-* | base64 -d > /tmp/custom.tar.gz
+          mkdir -p /tmp/custom
+          tar xzf /tmp/custom.tar.gz -C /tmp/custom
+          mkdir -p frontend
+          git clone --depth 1 https://github.com/m4tt72/terminal frontend/terminal
+          git clone --depth 1 https://github.com/bchiang7/v4 frontend/navy
+          rm -rf frontend/terminal/.git frontend/navy/.git frontend/terminal/docs frontend/navy/content frontend/navy/static/slides
+          rm -f frontend/terminal/AGENTS.md frontend/navy/static/og*.png frontend/navy/src/images/me.jpg
+          cp -a /tmp/custom/terminal/. frontend/terminal/
+          cp -a /tmp/custom/navy/. frontend/navy/
+          cp -a /tmp/custom/backend/. .
+      - name: Build both sites
+        run: |
+          cd frontend/terminal
+          npm install --no-audit --no-fund
+          npx vite build
+          cd ../navy
+          npm install --legacy-peer-deps --no-audit --no-fund
+          NODE_OPTIONS=--openssl-legacy-provider npx gatsby build --prefix-paths
+          cd ../..
+          mkdir -p docs/navy
+          cp -a frontend/terminal/dist/. docs/
+          cp -a frontend/navy/public/. docs/navy/
+          cp contact.html docs/contact.html
+          cp resume.pdf docs/resume.pdf
+          touch docs/.nojekyll
+          rm -rf docs/navy/slides docs/navy/pensieve
+          find docs -name '*.map' -delete
+          rm -rf frontend/terminal/node_modules frontend/terminal/dist frontend/navy/node_modules frontend/navy/public frontend/navy/.cache
+          rm -f source-part-*
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Build both resume portfolios and backend"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
