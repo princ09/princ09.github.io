@@ -1,0 +1,5 @@
+{
+    "componentChunkName": "component---src-pages-archive-js",
+    "path": "/archive/",
+    "result": {"data":{"allMarkdownRemark":{"edges":[{"node":{"frontmatter":{"date":"2026-12-01","title":"Portfolio API","tech":["Node","Express"],"github":"","external":"","ios":null,"android":null,"company":null},"html":"<p>Small Express backend for this portfolio: projects and resume JSON API plus a contact form endpoint.</p>"}},{"node":{"frontmatter":{"date":"2022-01-01","title":"PDF Stamping Tool","tech":["Angular","Fabric.js"],"github":"","external":"","ios":null,"android":null,"company":null},"html":"<p>Single-page progressive web app to navigate, transform, and add stamps, text and shapes to PDFs, then save the modified file.</p>"}}]}},"pageContext":{}},
+    "staticQueryHashes": ["1994492073","2009693873","2031412112","3825832676"]}

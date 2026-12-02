@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://princ09.github.io/navy/sitemap-index.xml
+Host: https://princ09.github.io

@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "name": "Rajkumar Gupta",
+    "title": "Software Engineer",
+    "summary": "Lead Product Engineer with 6+ years leading high-performing teams in fintech. Delivered 6+ successful platforms including AI solutions and trading systems.",
+    "email": "rajkumargupta9615@gmail.com",
+    "github": "https://github.com/princ09",
+    "linkedin": "https://linkedin.com/in/princ09"
+  },
+  "experience": [
+    {"role":"Lead Product Engineer","company":"Dhan","range":"Dec 2023 - Current","points":["Leads an 8-member team","Completed 3 platforms: ScanX, DhanHQ, Journal","Team lead of the core Dhan Web Platform"]},
+    {"role":"Software Engineer","company":"Flair Labs","range":"Sep 2020 - Current","points":["Star performer recognition every year","Led a 6-member team","Completed 3 AI projects from inception"]},
+    {"role":"System Engineer","company":"Infosys","range":"Jan 2020 - Sep 2020","points":["Certified in Java, Microservices and Spring","Scored 91% in the Infosys training exam"]},
+    {"role":"Full Stack Engineer Intern","company":"Credence Analytics","range":"Sep 2019 - Dec 2019","points":["Built a trading site dashboard used by many users","Prototyped a file backup and restoration system"]}
+  ],
+  "projects": [
+    {"name":"QR Scanner","tech":["HTML","JavaScript","jsQR"],"description":"Live camera QR scanning in the browser with photo fallback.","url":"https://files.instinct.com/j3533l85gy1w-qr-scanner-camera-se-scan-karo"},
+    {"name":"Smart PDF Reader","tech":["Angular","Ionic","Flask","Elasticsearch","PostgreSQL","RoBERTa"],"description":"Book reader with semantic and context search, backed by an AI-powered ETL pipeline."},
+    {"name":"Augmented Surveyor","tech":["Angular","Flask","Socket.io","Electron","PyInstaller","YOLOv8"],"description":"Corrosion detection in videos, images and webcam streams, rendered in a 3D point cloud."},
+    {"name":"PDF Stamping Tool","tech":["Angular","Fabric.js"],"description":"PWA to add stamps, text and shapes to PDFs and save the result."}
+  ],
+  "skills": {
+    "languages": ["Java","Python","JavaScript","Go"],
+    "frontend": ["Angular","Ionic","React"],
+    "backend": ["Flask","FastAPI","Flask-SocketIO","Node","Express","Spring Boot","Fiber"],
+    "database": ["MySQL","Postgres","Elasticsearch","MongoDB"],
+    "ml": ["Machine Learning","Computer Vision","NLP"]
+  },
+  "education": [
+    {"degree":"B.E (Information Technology)","school":"Xavier Institute of Engineering (University of Mumbai)","score":"CGPA 7.13"},
+    {"degree":"HSC","school":"T.P Bhatia College (Maharashtra Board)","score":"62.7%"},
+    {"degree":"SSC","school":"Shri Raghubir Madhyamik Vidyalaya (Maharashtra Board)","score":"87.09%"}
+  ],
+  "certifications": [
+    {"name":"Machine Learning","issuer":"Stanford Online","id":"T53X2QWTKHCE"},
+    {"name":"Neural Networks and Deep Learning","issuer":"DeepLearning.AI","id":"C6PM9VUX62JS"},
+    {"name":"Improving Deep Neural Networks","issuer":"DeepLearning.AI","id":"PATSKCB7RBLW"}
+  ]
+}
