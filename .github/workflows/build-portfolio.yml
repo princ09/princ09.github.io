@@ -1,9 +1,9 @@
-name: Build portfolio
+name: Rebuild portfolio from source
 on:
   workflow_dispatch:
   push:
     paths:
-      - .github/workflows/build-portfolio.yml
+      - frontend/**
 permissions:
   contents: write
   pages: write
@@ -13,33 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUSKY: 0
-      HUSKY_SKIP_INSTALL: 1
     steps:
       - uses: actions/checkout@v4
-      - name: Preserve existing project
-        run: |
-          if ! git ls-remote --exit-code --heads origin archive-before-portfolio; then
-            git branch archive-before-portfolio
-            git push origin archive-before-portfolio
-          fi
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Restore customized sources
-        run: |
-          cat source-part-* | base64 -d > /tmp/custom.tar.gz
-          mkdir -p /tmp/custom
-          tar xzf /tmp/custom.tar.gz -C /tmp/custom
-          mkdir -p frontend
-          git clone --depth 1 https://github.com/m4tt72/terminal frontend/terminal
-          git clone --depth 1 https://github.com/bchiang7/v4 frontend/navy
-          rm -rf frontend/terminal/.git frontend/navy/.git frontend/terminal/docs frontend/navy/content frontend/navy/static/slides
-          rm -f frontend/terminal/AGENTS.md frontend/navy/static/og*.png frontend/navy/src/images/me.jpg
-          cp -a /tmp/custom/terminal/. frontend/terminal/
-          cp -a /tmp/custom/navy/. frontend/navy/
-          cp -a /tmp/custom/backend/. .
-      - name: Build both sites
-        run: |
+          node-version: 22
+      - run: |
           cd frontend/terminal
           npm install --no-audit --no-fund
           npx vite build
@@ -49,32 +28,16 @@ jobs:
           npm install --no-save --legacy-peer-deps webpack@5.36.2
           NODE_OPTIONS=--openssl-legacy-provider npx gatsby build --prefix-paths
           cd ../..
-          mkdir -p docs/navy
           cp -a frontend/terminal/dist/. docs/
           cp -a frontend/navy/public/. docs/navy/
-          cp contact.html docs/contact.html
-          rm -rf .github/workflows/.github
-          cp resume.pdf docs/resume.pdf
-          touch docs/.nojekyll
-          rm -rf docs/navy/slides docs/navy/pensieve
           find docs -name '*.map' -delete
-          rm -rf frontend/terminal/node_modules frontend/terminal/dist frontend/navy/node_modules frontend/navy/public frontend/navy/.cache
-          rm -f source-part-*
+          rm -rf docs/navy/slides docs/navy/pensieve
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add -A
-          git commit -m "Build both resume portfolios and backend"
+          git add docs
+          git diff --cached --quiet || git commit -m "Rebuild portfolios"
           git push
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v4
