@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HUSKY: 0
+      HUSKY_SKIP_INSTALL: 1
     steps:
       - uses: actions/checkout@v4
       - name: Preserve existing project
