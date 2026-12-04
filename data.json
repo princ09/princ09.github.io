@@ -14,7 +14,7 @@
     {"role":"Full Stack Engineer Intern","company":"Credence Analytics","range":"Sep 2019 - Dec 2019","points":["Built a trading site dashboard used by many users","Prototyped a file backup and restoration system"]}
   ],
   "projects": [
-    {"name":"QR Scanner","tech":["HTML","JavaScript","jsQR"],"description":"Live camera QR scanning in the browser with photo fallback.","url":"https://files.instinct.com/j3533l85gy1w-qr-scanner-camera-se-scan-karo"},
+    {"name":"QR Scanner","tech":["HTML","JavaScript","jsQR"],"description":"Live camera QR scanning in the browser with photo fallback.","url":"https://princ09.github.io/qr-scanner/"},
     {"name":"Smart PDF Reader","tech":["Angular","Ionic","Flask","Elasticsearch","PostgreSQL","RoBERTa"],"description":"Book reader with semantic and context search, backed by an AI-powered ETL pipeline."},
     {"name":"Augmented Surveyor","tech":["Angular","Flask","Socket.io","Electron","PyInstaller","YOLOv8"],"description":"Corrosion detection in videos, images and webcam streams, rendered in a 3D point cloud."},
     {"name":"PDF Stamping Tool","tech":["Angular","Fabric.js"],"description":"PWA to add stamps, text and shapes to PDFs and save the result."}

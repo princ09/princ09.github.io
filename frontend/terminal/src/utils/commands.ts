@@ -67,7 +67,7 @@ Full Stack Engineer Intern @ Credence Analytics (Sep 2019 - Dec 2019)
 
 04 QR Scanner  [HTML, JavaScript, jsQR]
    Live camera QR scanning in the browser, with photo fallback.
-   Try it: https://files.instinct.com/j3533l85gy1w-qr-scanner-camera-se-scan-karo`,
+   Try it: https://princ09.github.io/qr-scanner/`,
   skills: () => `Languages:   Java, Python, JavaScript, Go
 Frontend:    Angular, Ionic, React
 Backend:     Flask, FastAPI, Flask-SocketIO, Node, Express, Spring Boot, Fiber

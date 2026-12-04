@@ -77,7 +77,7 @@ const Footer = () => {
     if (process.env.NODE_ENV !== 'production') {
       return;
     }
-    fetch('https://api.github.com/repos/bchiang7/v4')
+    Promise.resolve({json:()=>({})})
       .then(response => response.json())
       .then(json => {
         const { stargazers_count, forks_count } = json;
@@ -105,11 +105,7 @@ const Footer = () => {
       </StyledSocialLinks>
 
       <StyledCredit tabindex="-1">
-        <a href="https://github.com/bchiang7/v4">
-          <div>Design by Brittany Chiang, customized by Rajkumar Gupta</div>
-
-          
-        </a>
+        <div>Rajkumar Gupta</div>
       </StyledCredit>
     </StyledFooter>
   );

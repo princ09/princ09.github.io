@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR Scanner | Rajkumar Gupta</title>
+<style>body{background:#0a192f;color:#ccd6f6;font:16px/1.6 monospace;max-width:560px;margin:24px auto;padding:16px}a{color:#64ffda}button,input{font:inherit;margin:4px 4px 4px 0}button{background:#112240;color:#64ffda;border:1px solid #64ffda;border-radius:4px;padding:8px 14px;cursor:pointer}video,canvas{width:100%;border-radius:6px;background:#000}#out{background:#112240;border:1px solid #233554;border-radius:6px;padding:12px;word-break:break-all;min-height:24px}</style>
+<a href="/projects.html">&larr; Projects</a>
+<h1>QR Scanner</h1>
+<p>Scan with your camera, or pick a photo of a QR code. Runs fully in your browser; nothing is uploaded.</p>
+<video id="v" playsinline muted hidden></video><canvas id="c" hidden></canvas>
+<div><button id="cam">Start camera</button><button id="stop" hidden>Stop</button><input id="f" type="file" accept="image/*"></div>
+<h3>Result</h3><div id="out">Nothing scanned yet.</div>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+const v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d',{willReadFrequently:true}),out=document.getElementById('out');
+let stream=null,raf=0;
+function show(t){out.textContent='';if(/^https?:\/\//i.test(t)){const a=document.createElement('a');a.href=t;a.textContent=t;a.rel='noopener';out.append(a)}else out.textContent=t}
+function decode(w,h){const d=x.getImageData(0,0,w,h);return jsQR(d.data,w,h,{inversionAttempts:'attemptBoth'})}
+function tick(){if(v.readyState===v.HAVE_ENOUGH_DATA){c.width=v.videoWidth;c.height=v.videoHeight;x.drawImage(v,0,0);const r=decode(c.width,c.height);if(r){show(r.data);stop();return}}raf=requestAnimationFrame(tick)}
+function stop(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;v.hidden=true;stopB.hidden=true}
+const stopB=document.getElementById('stop');stopB.onclick=stop;
+document.getElementById('cam').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=stream;v.hidden=false;stopB.hidden=false;await v.play();out.textContent='Scanning...';tick()}catch(e){out.textContent='Camera not available ('+e.name+'). Use a photo instead.'}};
+document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{const s=Math.min(1,1200/Math.max(i.width,i.height));c.width=i.width*s;c.height=i.height*s;x.drawImage(i,0,0,c.width,c.height);const r=decode(c.width,c.height);r?show(r.data):out.textContent='No QR code found in that photo.';URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
+</script></html>
